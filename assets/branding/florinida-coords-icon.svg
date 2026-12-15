@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="Florinida Coords map pin">
+<g transform="translate(0 38)"><g stroke-linejoin="round">
+  <ellipse cx="600" cy="1019" rx="330" ry="86" fill="#021347" stroke="#021347" stroke-width="27"/>
+  <ellipse cx="600" cy="1019" rx="311" ry="68" fill="none" stroke="#02d2c8" stroke-width="23"/>
+  <path d="M600 1021C476 864 157 657 157 455a443 443 0 1 1 886 0c0 202-319 409-443 566Z" fill="#021347" stroke="#021347" stroke-width="22"/>
+  <path d="M600 994C469 837 188 646 188 455a412 412 0 1 1 824 0c0 191-281 382-412 539Z" stroke="#fdf1cc" stroke-width="17" fill="none"/>
+  <circle cx="600" cy="450" r="361" fill="#021347" stroke="#02d2c8" stroke-width="9"/>
+  <path d="M104 450h166m660 0h166M600 37v84M600 780v91" stroke="#021347" stroke-width="49"/>
+  <path d="M104 450h166m660 0h166M600 37v84M600 780v91" stroke="#fdf1cc" stroke-width="22"/>
+  <g transform="translate(212 85) scale(.628)">
+  <circle cx="756" cy="396" r="237" fill="#ff7701"/>
+  <path fill="#021347" d="M612 402C598 294 684 278 699 339C652 327 624 395 654 432ZM664 553L684 556L759 610L738 662H676Z"/>
+  <g fill="#fb3c5a">
+    <path d="M299 818C385 718 501 725 624 730C758 738 758 619 682 554C626 506 552 471 555 377C558 297 629 231 712 232C765 232 802 265 823 312L776 372C731 372 719 364 694 339C654 298 593 379 658 438C727 499 813 538 823 633C835 732 758 818 693 818Z"/>
+    <path d="M130 687C216 595 332 534 465 534C550 534 631 537 684 557C718 607 685 710 587 710C509 710 451 714 363 723C338 724 329 751 278 831H129C176 738 275 653 417 640C484 634 572 630 616 618L427 617C321 615 220 641 130 687Z"/>
+  </g>
+  <path fill="#021347" d="M901 397C908 449 881 492 863 510C861 479 854 454 847 439L860 374Z"/>
+  <path fill="#fdf1cc" d="M784 301C852 318 896 346 901 399C882 380 859 413 847 439C834 406 807 384 775 372Q793 343 783 303Z"/>
+  <circle cx="769" cy="297" r="17" fill="#021347"/>
+  <circle cx="774" cy="295" r="5" fill="#fdf1cc"/>
+  <path fill="#02d2c8" d="M299 817H1100L1087 843H283ZM160 862H1076L1055 892H180Z"/>
+  <path fill="#02d2c8" d="M228 918H1008L985 947H251Z"/>
+  </g>
+</g></g>
+</svg>

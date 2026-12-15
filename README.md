@@ -1,10 +1,16 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ItsMK1/florinida-coords/main/assets/branding/florinida-coords-logo.svg" width="220" alt="Florinida Coords">
+</p>
+
 # Florinida Coords 2.0
+
+[Website](https://florinida.web.app/coords) · [Latest release](https://github.com/ItsMK1/florinida-coords/releases/latest) · [Supported builds](#compatibility)
 
 A portable Windows x64 companion for reading player coordinates and heading in GTA VI story mode. Show them over the game or copy them for a callout, vehicle pad or teleport destination. Florinida Coords works independently of the TKFR police mod.
 
 ## Quick start
 
-1. Download **Florinida-Coords.zip** from [GitHub Releases](https://github.com/ItsMK1/Claude-Theft-Auto-Coordinates/releases/latest) and extract all three files into a folder of your choice.
+1. Download **Florinida-Coords.zip** from [GitHub Releases](https://github.com/ItsMK1/florinida-coords/releases/latest) and extract all three files into a folder of your choice.
 2. Open **Florinida Coords.exe** once and check **Automatically show coordinates when the game starts**. Launch your game as usual. When its window has focus, the companion recognizes a supported game image and attaches. For manual use, leave the box unchecked and select the game window.
 3. Enter free roam. Choose **Show XYZ** or **Show XYZH**. Press **period (.)** while the game has focus to hide or restore the selected overlay. You can minimize the companion. For the overlay, use windowed or borderless mode.
 4. Click **Copy XYZ** for three comma-separated coordinates, or **Copy XYZH** to append heading. Either button takes a fresh reading regardless of the display mode. Clipboard coordinates have three decimal places and heading has six. If only the heading is unavailable, you can still copy XYZ.
