@@ -1,9 +1,11 @@
 #include "reading.hpp"
 #include "sampler.hpp"
 #include "hotkey.hpp"
+#include "launcher.hpp"
 #include "startup.hpp"
 #include <windows.h>
 #include <shellapi.h>
+#include <algorithm>
 #include <memory>
 #include <cwchar>
 #include <string>
@@ -61,16 +63,19 @@ void refresh(HWND preferred=nullptr) {
     nextRefresh=GetTickCount64()+3000;
     windows.clear(); EnumWindows(collect,reinterpret_cast<LPARAM>(preferred?preferred:game));
     SendMessageW(combo,CB_RESETCONTENT,0,0);
-    int keep=-1,automatic=-1,count=0;
+    int keep=-1,automatic=-1;
+    xyz::WindowHint hint;
+    const auto hosts=watching?std::vector<DWORD>{}:xyz::gameHosts();
     for(size_t i=0;i<windows.size();++i) {
         const auto& w=windows[i];
         auto label=w.title+L"  ["+std::to_wstring(w.pid)+L"]";
         SendMessageW(combo,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(label.c_str()));
         if(preferred && preferred==w.window) automatic=static_cast<int>(i);
         if(w.window==game && w.pid==pid) keep=static_cast<int>(i);
-        if(!watching && !_wcsnicmp(w.title.c_str(),L"Americas",8)) {automatic=static_cast<int>(i);++count;}
+        if(!watching) hint.consider(static_cast<int>(i),
+            std::find(hosts.begin(),hosts.end(),w.pid)!=hosts.end(),w.title.c_str());
     }
-    int selected=keep>=0?keep:(preferred || count==1)?automatic:-1;
+    int selected=keep>=0?keep:preferred?automatic:hint.selected;
     SendMessageW(combo,CB_SETCURSEL,selected,0);
     if(keep<0) selectGame(selected);
 }

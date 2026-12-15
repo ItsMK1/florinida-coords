@@ -2,11 +2,11 @@
   <img src="https://raw.githubusercontent.com/ItsMK1/florinida-coords/main/assets/branding/florinida-coords-logo.svg" width="220" alt="Florinida Coords">
 </p>
 
-# Florinida Coords 2.0
+# Florinida Coords 3.0
 
 [Website](https://florinida.web.app/coords) · [Latest release](https://github.com/ItsMK1/florinida-coords/releases/latest) · [Supported builds](#compatibility)
 
-A portable Windows x64 companion for reading player coordinates and heading in GTA VI story mode. Show them over the game or copy them for a callout, vehicle pad or teleport destination. Florinida Coords works independently of the TKFR police mod.
+A portable Windows x64 companion for reading player coordinates and heading in GTA VI story mode on **LARP, LARP Frontier and VODKA**. Show them over the game or copy them for a callout, vehicle pad or teleport destination. Florinida Coords works independently of Florinida FR.
 
 ## Quick start
 
@@ -15,9 +15,11 @@ A portable Windows x64 companion for reading player coordinates and heading in G
 3. Enter free roam. Choose **Show XYZ** or **Show XYZH**. Press **period (.)** while the game has focus to hide or restore the selected overlay. You can minimize the companion. For the overlay, use windowed or borderless mode.
 4. Click **Copy XYZ** for three comma-separated coordinates, or **Copy XYZH** to append heading. Either button takes a fresh reading regardless of the display mode. Clipboard coordinates have three decimal places and heading has six. If only the heading is unavailable, you can still copy XYZ.
 
-## Upgrading from 1.x
+In manual mode, the picker preselects a single game window. If it finds several, choose the one you are playing in. On VODKA the game window may be titled **larp** even when the launcher shows VODKA.
 
-Exit the old companion from its tray menu before opening **Florinida Coords.exe**. Keep your existing **XYZ.ini** when extracting. If you use automatic startup, enable it once in the renamed executable to update the sign-in entry.
+## Upgrading from 1.x or 2.x
+
+Exit the old companion from its tray menu and replace **Florinida Coords.exe** in the same folder. Keep your existing **XYZ.ini** to preserve the shortcut. If you moved the app or upgraded from 1.x, enable automatic startup again if you use it.
 
 ## Automatic startup
 
@@ -54,14 +56,15 @@ An unrecognized setting falls back to period.
 
 ## Compatibility
 
-The verified title layout is **Scarlett 1.0.2.1**. The reader identifies the loaded game image and checks that the player transform is valid before displaying coordinates.
+All three launchers use the same Windows x64 download. Florinida Coords checks for **Scarlett 1.0.2.1** and a valid player position before showing coordinates.
 
 | Setup | Verification |
 | --- | --- |
-| LARP v1.1.8 · Series X | Verified switching between XYZ and XYZH in a running session. |
-| Darner 1 | Its cached title image passed the coordinate test with a known position. Live play remains untested. |
-| Best 1 (VIctory-NVIDIA) | Its cached title image passed the same test under a different filename. Live play remains untested. |
-| Series S | Live play remains untested. |
+| LARP | XYZ and XYZH passed offline tests with a LarpCity v1.2.4 game image. An earlier version also switched modes in a live Series X session on LARP v1.1.8. |
+| LARP Frontier | The picker recognizes the standard, Zen 5, benchmark and diagnostic game processes. Tested with simulated windows. Live gameplay remains unverified. |
+| VODKA | XYZ and XYZH passed offline tests with the VODKA 0.7.0 game image. The picker recognizes the game with the FPS counter on or off. Live gameplay remains unverified. |
+
+Series S gameplay remains unverified. Launcher names help the manual picker suggest a window. Automatic detection still checks the loaded game image independently of the launcher name.
 
 If the companion is waiting for a player, enter free roam. If it is waiting for an image, check the selected window. Launchers that hide the title from Windows' module list or strip its build record cannot be identified by this version. A recognized title with a different layout shows **Game revision unsupported**. For **Access denied**, run the companion and the game at the same permission level.
 
@@ -73,7 +76,7 @@ From the project root on Windows with Visual Studio 2022 x64 C++ tools and a Win
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 ```
 
-The script compiles the companion, checks hotkey parsing and creates **out/Florinida-Coords.zip**. The player ZIP contains only **Florinida Coords.exe**, **XYZ.ini** and this **README.md**.
+The script compiles the companion, checks shortcuts and launcher selection, and creates **out/Florinida-Coords.zip**. The player ZIP contains only **Florinida Coords.exe**, **XYZ.ini** and this **README.md**.
 
 Application and position-reader code live in **src/**. The optional image test in **tests/** uses a test player in its own process to check signed world coordinates, four cardinal headings, a tilted pose, seated heading, clipboard formatting and missing player data.
 

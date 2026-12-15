@@ -1,5 +1,6 @@
 #include "../src/position.hpp"
 #include "../src/hotkey.hpp"
+#include "../src/launcher.hpp"
 #include "../src/reading.hpp"
 #include "../src/startup.hpp"
 #include <cmath>
@@ -10,6 +11,25 @@
 // In image mode, only the test process maps the supplied cache file. The
 // title never runs. Seed its otherwise empty player slot with a local fixture.
 int wmain(int argc,wchar_t** argv) {
+    if(argc==2 && !wcscmp(argv[1],L"--launchers")) {
+        struct Window {const wchar_t* exe;const wchar_t* title;};
+        const Window cases[]={{L"larp.exe",L"Americas | LarpCity v1.2.4 40 fps"},
+            {L"larp-znver5.exe",L"Game"},{L"larp-bench.exe",L"Game"},{L"larp-diag.exe",L"Game"},
+            {L"vodka.exe",L"larp"},{L"VODKA.EXE",L"larp | larp 40 fps 25.0 ms/frame 1234 draws/frame"}};
+        if(xyz::gameHost(L"vodka-launcher.exe") || xyz::gameHost(L"larp-helper.exe")) return 23;
+        for(auto w:cases) {
+            xyz::WindowHint hint;
+            hint.consider(0,false,L"Americas");
+            if(hint.selected!=0) return 24;
+            hint.consider(1,xyz::gameHost(w.exe),w.title);
+            hint.consider(2,false,L"Americas - Web browser");
+            if(hint.selected!=1) return 25;
+            hint.consider(3,true,L"Second game");
+            if(hint.selected!=-1) return 26;
+        }
+        puts("LARP, LARP Frontier and VODKA window hints, fallback and ambiguous selection passed.");
+        return 0;
+    }
     if(argc==2 && !wcscmp(argv[1],L"--startup")) {
         std::wstring scratch=L"Software\\CTAC-Startup-Test-"+std::to_wstring(GetCurrentProcessId());
         HKEY account=nullptr;

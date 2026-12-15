@@ -15,6 +15,8 @@ try {
         if($LASTEXITCODE){throw 'Test build failed.'}
         & .\out\build\check.exe --hotkeys
         if($LASTEXITCODE){throw 'Hotkey test failed.'}
+        & .\out\build\check.exe --launchers
+        if($LASTEXITCODE){throw 'Launcher test failed.'}
     }
     Copy-Item -LiteralPath XYZ.ini -Destination out\XYZ.ini -Force
     Compress-Archive -LiteralPath 'out\Florinida Coords.exe',XYZ.ini,README.md -DestinationPath out\Florinida-Coords.zip -Force
